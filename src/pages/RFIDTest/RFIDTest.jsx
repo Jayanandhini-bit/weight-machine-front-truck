@@ -13,7 +13,7 @@ import PersonIcon from "@mui/icons-material/Person"
 
 import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
-import "./RFIDRegistration.css"
+import "../RFIDRegistration/RFIDRegistration.css"
 import rfidImage from "/assets/RFID.png"
 import RFIDRoutes from "../../services/rfidApi"
 
@@ -233,7 +233,7 @@ const RFIDTest = ({ onLogout }) => {
                         </motion.div>
                         <motion.div className="tap-instruction">
                           <Typography variant="h5" className="tap-text">
-                            Tap to register your card
+                            Tap to test your registered card
                           </Typography>
                           <motion.div
                             className="tap-icon-container"

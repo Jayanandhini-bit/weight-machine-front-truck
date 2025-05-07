@@ -16,6 +16,7 @@ import DriverDetails from "./pages/DriverDetails/DriverDetails."
 import RFIDRegistration from "./pages/RFIDRegistration/RFIDRegistration"
 import RFIDSuccess from "./pages/RFIDSuccess/RFIDSuccess"
 import RFIDDetails from "./pages/RFIDDetails/RFIDDetails"
+import RFIDTest from "./pages/RFIDTest/RFIDTest"
 
 function App() {
   // Simple auth state (would be replaced with Redux later)
@@ -118,7 +119,14 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
           />
-
+          <Route
+            path="/test-rfid"
+            element={
+              <ProtectedRoute>
+                <RFIDTest onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/rfid-success"
             element={

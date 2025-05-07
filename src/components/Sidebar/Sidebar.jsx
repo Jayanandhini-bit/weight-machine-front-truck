@@ -40,6 +40,7 @@ const Sidebar = ({ onLogout }) => {
     setOpenMenus({
       registration: isInSection(["/truck-registration", "/driver-registration","/rfid-registration"]),
       details: isInSection(["/truck-details", "/driver-details","/rfid-details"]),
+      test:isInSection(["/test-rfid"])
     })
   }, [location.pathname]) // Add location.pathname as a dependency
 
@@ -166,7 +167,7 @@ const Sidebar = ({ onLogout }) => {
             <li className="mb-2">
               <div
                 className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${
-                  isInSection(["/truck-registration", "/driver-registration"]) ? "active" : ""
+                  isInSection(["/truck-registration", "/driver-registration", "/rfid-registration"]) ? "active" : ""
                 }`}
                 onClick={() => toggleDropdown("registration")}
               >
@@ -228,7 +229,7 @@ const Sidebar = ({ onLogout }) => {
                           onClick={closeSidebarOnMobile}
                         >
                           <NfcIcon className="me-2" />
-                          <span>RFID</span>
+                          <span>RFID Registration</span>
                         </Link>
                       </li>
                     </ul>
@@ -241,7 +242,7 @@ const Sidebar = ({ onLogout }) => {
             <li className="mb-2">
               <div
                 className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${
-                  isInSection(["/truck-details", "/driver-details"]) ? "active" : ""
+                  isInSection(["/truck-details", "/driver-details", "/rfid-details"]) ? "active" : ""
                 }`}
                 onClick={() => toggleDropdown("details")}
               >
@@ -304,6 +305,56 @@ const Sidebar = ({ onLogout }) => {
                         >
                           <NfcIcon className="me-2" />
                           <span>RFID Details</span>
+                        </Link>
+                      </li>
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+
+              {/* Test Parent Menu */}
+              <li className="mb-2">
+              <div
+                className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${
+                  isInSection(["/test-rfid"]) ? "active" : ""
+                }`}
+                onClick={() => toggleDropdown("test")}
+              >
+                <div className="d-flex align-items-center">
+                  <FormatListBulletedIcon className="me-2" />
+                  <span>Test</span>
+                </div>
+                <motion.div
+                  animate={openMenus.test ? "open" : "closed"}
+                  variants={arrowVariants}
+                  transition={{ duration: 0.2 }}
+                >
+                  <KeyboardArrowDownIcon />
+                </motion.div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                {openMenus.test && (
+                  <motion.div
+                    key="details-dropdown"
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={dropdownVariants}
+                    className="dropdown-menus"
+                  >
+                    <ul className="submenu list-unstyled ps-4 mt-1">
+                      <li className="mb-1">
+                        <Link
+                          to="/test-rfid"
+                          className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                            location.pathname === "/test-rfid" ? "active" : ""
+                          }`}
+                          onClick={closeSidebarOnMobile}
+                        >
+                          <NfcIcon className="me-2" />
+                          <span>Test RFID</span>
                         </Link>
                       </li>
                     </ul>
