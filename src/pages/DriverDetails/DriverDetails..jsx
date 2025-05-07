@@ -40,6 +40,7 @@ import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
 import "./DriverDetails.css"
 import axios from "axios"
+import driverRoutes from "../../services/driverApi"
 
 // Sample data for demo
 
@@ -69,7 +70,7 @@ const DriverDetails = ({ onLogout }) => {
     DriverPhoneNumber:"",
     DriverAddress: "",
     DriverLicenseNumber: "",
-    DriverRFID: "",
+    DriverRollNo: "",
     DriverPhoto: null,
   })
   const [photoPreview, setPhotoPreview] = useState(null)
@@ -104,11 +105,9 @@ const DriverDetails = ({ onLogout }) => {
     const token =localStorage.getItem("token")
     const Getdriverdetails =async ()=>{
       try{
-        const response =await axios.get("http://127.0.0.1:5003/get/driver/details",{
-          headers : {"Content-Type":"application/json","Authorization": token}
-        })
-        console.log(response.data.data)
-        setDriverData(response.data.data)
+        const response = await driverRoutes.getDriverApi();
+     
+        setDriverData(response.data)
       }
       catch(error){
         toast.error("Unable to load driver detail's", {
@@ -266,15 +265,10 @@ const DriverDetails = ({ onLogout }) => {
   // Delete driver
   const deleteDriver = async (id) => {
     try{
-          const token=localStorage.getItem("token")
-          const response=await axios.delete(`http://127.0.0.1:5003/delete/driver/details/${id}`,{
-            headers:{
-              "Content-Type":"application/json",
-              "Authorization":token
-            }
-          })
-          console.log(response)
-           if(response.data?.success){ 
+          
+      const response=await driverRoutes.deleteDriverApi(id)
+
+           if(response?.success){ 
               setLoading(true)
    
               setTimeout(() => {
@@ -332,7 +326,7 @@ const DriverDetails = ({ onLogout }) => {
     const rfid = Math.floor(10000000 + Math.random() * 90000000).toString()
     setFormData((prev) => ({
       ...prev,
-      DriverRFID: rfid,
+      DriverRollNo: rfid,
     }))
   }
 
@@ -346,8 +340,8 @@ const DriverDetails = ({ onLogout }) => {
       DriverAge: driver.DRIVER_AGE,
       DriverAddress: driver.DRIVER_ADDRESS,
       DriverLicenseNumber: driver.DRIVER_LICENSE_NUMBER,
-      DriverRFID: driver.DRIVER_RFID,
-      DriverPhoto: photoPreview,
+      DriverRollNo: driver.DRIVER_RFID,
+      DriverPhoto: driver.DRIVER_PHOTO,
     })
     setValidation({
       DriverName: {
@@ -475,16 +469,9 @@ const DriverDetails = ({ onLogout }) => {
       if (isFormValid && selectedDriver) {
         try{
 
-        const token=localStorage.getItem("token")
-        const response=await axios.put(`http://127.0.0.1:5003/update/driver/details/${currentDriverId}`,formData,{
-         headers:{
-           "Content-Type":"application/json",
-           "Authorization":token
-         }
-        })
-        if (response.data?.success){
-       
-       
+        const response=await driverRoutes.updateDriverApi(formData, currentDriverId)
+
+        if (response?.success){
           closeUpdateModal()
           setLoading(true)
          setTimeout(()=>{
@@ -518,7 +505,7 @@ const DriverDetails = ({ onLogout }) => {
           })
         }
         else if (error.response.status == 500){
-          toast.error("Internal server error.", {
+          toast.error(`${error.response.data.message}`, {
             position: "top-right",
             autoClose: 3000,
             hideProgressBar: false,
@@ -777,7 +764,7 @@ const DriverDetails = ({ onLogout }) => {
                         <th>Age</th>
                         <th>Address</th>
                         <th>License Number</th>
-                        <th>RFID</th>
+                        <th>Roll No</th>
                         <th>Insert Time</th>
                         <th>Actions</th>
                       </tr>
@@ -800,7 +787,7 @@ const DriverDetails = ({ onLogout }) => {
                           <td>{driver.DRIVER_AGE}</td>
                           <td className="address-cell">{driver.DRIVER_ADDRESS}</td>
                           <td >{driver.DRIVER_LICENSE_NUMBER}</td>
-                          <td>{driver.DRIVER_RFID}</td>
+                          <td>{driver.DRIVER_ROLL_NO}</td>
                           <td>{new Date(driver.INSERT_TIME).toLocaleString()}</td>
                           <td>
                             <div className="row-actions">
@@ -1072,8 +1059,8 @@ const DriverDetails = ({ onLogout }) => {
                   label="Driver RFID"
                   variant="outlined"
                   fullWidth
-                  name="DriverRFID"
-                  value={formData.DriverRFID}
+                  name="DriverRollNo"
+                  value={formData.DriverRollNo}
                   InputProps={{
                     readOnly: true,
                     startAdornment: (

@@ -15,6 +15,7 @@ import PeopleIcon from "@mui/icons-material/People"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown" // For dropdown indicator
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration" // For Registration parent menu
 import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted" // For Details parent menu
+import NfcIcon from "@mui/icons-material/Nfc" // For RFID menu item
 import "./Sidebar.css"
 
 const Sidebar = ({ onLogout }) => {
@@ -26,6 +27,7 @@ const Sidebar = ({ onLogout }) => {
   const [openMenus, setOpenMenus] = useState({
     registration: false,
     details: false,
+    test:false
   })
 
   // Check if the current location is within a specific section
@@ -36,8 +38,8 @@ const Sidebar = ({ onLogout }) => {
   // Set initial open state based on current location
   useEffect(() => {
     setOpenMenus({
-      registration: isInSection(["/truck-registration", "/driver-registration"]),
-      details: isInSection(["/truck-details", "/driver-details"]),
+      registration: isInSection(["/truck-registration", "/driver-registration","/rfid-registration"]),
+      details: isInSection(["/truck-details", "/driver-details","/rfid-details"]),
     })
   }, [location.pathname]) // Add location.pathname as a dependency
 
@@ -77,6 +79,7 @@ const Sidebar = ({ onLogout }) => {
       const newState = {
         registration: false,
         details: false,
+        test:false
       }
 
       // Toggle only the clicked menu
@@ -215,6 +218,19 @@ const Sidebar = ({ onLogout }) => {
                           <span>Driver Registration</span>
                         </Link>
                       </li>
+                      {/* New RFID Registration menu item */}
+                       <li className="mb-1">
+                        <Link
+                          to="/rfid-registration"
+                          className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                            location.pathname === "/rfid-registration" ? "active" : ""
+                          }`}
+                          onClick={closeSidebarOnMobile}
+                        >
+                          <NfcIcon className="me-2" />
+                          <span>RFID</span>
+                        </Link>
+                      </li>
                     </ul>
                   </motion.div>
                 )}
@@ -275,6 +291,19 @@ const Sidebar = ({ onLogout }) => {
                         >
                           <PeopleIcon className="me-2" />
                           <span>Driver Details</span>
+                        </Link>
+                      </li>
+                        {/* RFID Details menu item */}
+                        <li className="mb-1">
+                        <Link
+                          to="/rfid-details"
+                          className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                            location.pathname === "/rfid-details" ? "active" : ""
+                          }`}
+                          onClick={closeSidebarOnMobile}
+                        >
+                          <NfcIcon className="me-2" />
+                          <span>RFID Details</span>
                         </Link>
                       </li>
                     </ul>

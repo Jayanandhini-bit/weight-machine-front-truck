@@ -13,6 +13,9 @@ import Register from "./pages/Register"
 import "./App.css"
 import DriverRegistration from "./pages/DriverRegistration/DriverRegistration"
 import DriverDetails from "./pages/DriverDetails/DriverDetails."
+import RFIDRegistration from "./pages/RFIDRegistration/RFIDRegistration"
+import RFIDSuccess from "./pages/RFIDSuccess/RFIDSuccess"
+import RFIDDetails from "./pages/RFIDDetails/RFIDDetails"
 
 function App() {
   // Simple auth state (would be replaced with Redux later)
@@ -83,6 +86,14 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
           />
+             <Route
+            path="/rfid-registration"
+            element={
+              <ProtectedRoute>
+                <RFIDRegistration onLogout={logout} />
+              </ProtectedRoute>
+            }
+            />
            <Route
             path="/truck-details"
             element={
@@ -96,6 +107,23 @@ const dashboardNavigateHandler =()=>{
             element={
               <ProtectedRoute>
                 <DriverDetails onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+            <Route
+            path="/rfid-details"
+            element={
+              <ProtectedRoute>
+                <RFIDDetails onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/rfid-success"
+            element={
+              <ProtectedRoute>
+                <RFIDSuccess onLogout={logout} />
               </ProtectedRoute>
             }
           />

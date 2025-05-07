@@ -43,6 +43,7 @@ import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
 import "./TruckDetails.css"
 import axios from "axios"
+import truckRoutes from "../../services/truckApi"
 
 
 
@@ -206,13 +207,8 @@ const TruckDetails = ({ onLogout }) => {
   const deleteTruck = async (id) => {
   try
 {
-  const token =localStorage.getItem("token")
-  const response = await axios.delete(`http://127.0.0.1:5002/add/truck_details/${id}`,{
-    headers:{"Authorization":token,
-    }
-  })
-  console.log(response.data)
-  if(response.data?.success)
+const response =await truckRoutes.deleteTruckApi(id)
+  if(response?.success)
   {
     setLoading(true)
    
@@ -353,15 +349,10 @@ const TruckDetails = ({ onLogout }) => {
   const handleUpdateSubmit = async () => {
     if (isFormValid && selectedTruck) {
     try{
-      const token = localStorage.getItem("token")
-      const response = await axios.put(`http://127.0.0.1:5002/update/truck_details/${truckId}`,formData,{headers:{
-        "Authorization": token,
-        "Content-Type":"application/json"
-      }})
+
+      const response = await truckRoutes.updateTruckApi(formData,truckId)
       
-      if (response.data?.success){
-       
-       
+      if (response?.success){
         closeUpdateModal()
         setLoading(true)
        setTimeout(()=>{
@@ -507,15 +498,9 @@ const TruckDetails = ({ onLogout }) => {
  useEffect(()=>{
   async function GetTruckData(){
         try{
-            const token = localStorage.getItem("token")
-
-            const response = await axios.get("http://127.0.0.1:5002/get/truck_data",{
-                headers:{
-                    "Authorization": token,
-                    "Content-Type": "application/json"
-                }
-            })
-            setTruckData(response.data.data)
+          
+            const response = await truckRoutes.getTruckApi();
+            setTruckData(response.data)
         }
     
         catch (error){ toast.error("Unable to load vehicle detail's", {

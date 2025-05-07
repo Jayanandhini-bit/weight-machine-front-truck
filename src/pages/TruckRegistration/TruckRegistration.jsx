@@ -14,6 +14,7 @@ import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
 import "./TruckRegistration.css"
 import axios from "axios"
+import truckRoutes from "../../services/truckApi"
 
 const TruckRegistration = ({ onLogout }) => {
   // Form state
@@ -99,16 +100,8 @@ const TruckRegistration = ({ onLogout }) => {
    try{
 
 if (isFormValid) {
-  const token = localStorage.getItem("token")
-  console.log(token)
-  const response = await axios.post("http://127.0.0.1:5002/add/truck_details", formData,{
-    headers:{
-      "Authorization": token,
-      "Content-Type":"application/json"
-    }
-  })
-  console.log(response)
-  if(response.data?.success){
+  const response = await truckRoutes.posrTruckApi(formData)
+  if(response?.success){
     toast.success("Truck details's registered successfully!", {
       position: "top-right",
       autoClose: 3000,
