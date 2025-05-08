@@ -224,7 +224,7 @@ const RFIDRegistration = ({ onLogout }) => {
     }
     catch(error){
    const errorMessage = error.response.data.message;
-   toast.success(`${errorMessage || "Something error occured please try again later"}`, {
+   toast.error(`${errorMessage || "Something error occured please try again later"}`, {
     position: "top-right",
     autoClose: 5000,
     hideProgressBar: false,

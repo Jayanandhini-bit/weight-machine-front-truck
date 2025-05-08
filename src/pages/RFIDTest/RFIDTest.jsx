@@ -1,7 +1,7 @@
 "use client"
 
-import { useState,useRef } from "react"
-import { useNavigate } from "react-router-dom"
+import { useState,useRef, useEffect } from "react"
+import { data, useNavigate } from "react-router-dom"
 import { motion, useAnimation, AnimatePresence } from "framer-motion"
 import { TextField, Button, InputAdornment, CircularProgress, Paper, Typography } from "@mui/material"
 import { toast,Bounce, ToastContainer } from "react-toastify"
@@ -16,6 +16,8 @@ import Header from "../../components/Header/Header"
 import "../RFIDRegistration/RFIDRegistration.css"
 import rfidImage from "/assets/RFID.png"
 import RFIDRoutes from "../../services/rfidApi"
+import axios from "axios"
+import { dark } from "@mui/material/styles/createPalette"
 
 const RFIDTest = ({ onLogout }) => {
   const navigate = useNavigate()
@@ -24,23 +26,75 @@ const RFIDTest = ({ onLogout }) => {
   // State for RFID detection and form
   const [rfidDetected, setRfidDetected] = useState(false)
   const [isScanning, setIsScanning] = useState(false)
-  const [formData, setFormData] = useState({
-    RFID: "",
-    ROLL_NO: "",
-  })
+  const [rfid, setRFID] = useState(null)
+  const [rfidData, setRFIDData] = useState(null)
+  
+
+
+
+
+
+
 
   //Ref for RFID input ref
   const rfidInputRef  = useRef()
+// fetch API
+useEffect(() => {
+  const getData = async () =>{
+    try{
+      const response = await RFIDRoutes.getRFIDData();
+      
+    if(response.success){
+        setRFIDData(response)
+        console.log(response)
+      }
+    }
+    catch(error){
+  console.log(error)
+  }
+
+  getData()
+
+},[])
+
+useEffect(()=>{
+const filterData = ()=>{
+  console.log(rfidData)
+  console.log(rfid)
+  const checkRFID= rfidData?.filter(data=> data.RFID === rfid)
+  if(checkRFID?.length > 0){
+    toast.success("Successfully Got RFID Details",{
+      position: "top-right",
+      autoClose:5000,
+      hideProcessBar: false,
+      colseOnClick:false,
+      pauseOnHover:true,
+      draggable:true,
+      progress: undefined,
+      theme:"dark",
+      transition: Bounce,
+     })
+  }
+  else{
+    toast.error("RFID not REGISTERED",{
+      position: "top-right",
+      autoClose:5000,
+      hideProcessBar: false,
+      colseOnClick:false,
+      pauseOnHover:true,
+      draggable:true,
+      progress: undefined,
+      theme:"dark",
+      transition: Bounce,
+     })
+     
+     console.log("checkRFID",checkRFID)
+  }
+}
+  filterData()
 
 
-  // Validation state
-  const [validation, setValidation] = useState({
-    ROLL_NO: {
-      valid: false,
-      error: "",
-      touched: false,
-    },
-  })
+},[rfid])
 
   // Animation variants
   const cardVariants = {
@@ -84,18 +138,6 @@ const RFIDTest = ({ onLogout }) => {
     },
   }
 
-  const formVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  }
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -125,10 +167,12 @@ const RFIDTest = ({ onLogout }) => {
   
     setTimeout(() => {
       const rfidValue = rfidInputRef.current?.value
-  
+      console.log(rfidValue)
       if (rfidValue?.length > 0) {
         setFormData((prev) => ({ ...prev, RFID: rfidValue }))
         setRfidDetected(true)
+        const checkRFID= rfidData?.filter(data=> data.RFID === rfid)
+        console.log(checkRFID)
         toast.success("RFID card detected successfully!", {
           position: "top-right",
           autoClose: 3000,
@@ -150,48 +194,10 @@ const RFIDTest = ({ onLogout }) => {
 
  const rfidScanInputValueChangeHandler = (e) => {
 
-      setFormData({
-        ...formData,
-        RFID: e.target.value,
-      })
+     setRFID(e.target.value)
   }
 
-  // Handle input change
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData({
-      ...formData,
-      [name]: value,
-    })
 
-    // Validate on change
-    validateField(name, value) 
-  }
-
-  // Validate individual field
-  const validateField = (name, value) => {
-    let isValid = false
-    let error = ""
-
-    if (name === "ROLL_NO") {
-      isValid = value.trim().length >= 3
-      error = isValid ? "" : "Driver Roll Number must be at least 3 characters"
-    }
-
-    setValidation({
-      ...validation,
-      [name]: {
-        valid: isValid,
-        error,
-        touched: true,
-      },
-    })
-
-    return isValid
-  }
-
-  // Check if form is valid
-  const isFormValid = validation.ROLL_NO.valid && formData.RFID
 
   return (
     <div className="app-container">
@@ -266,7 +272,7 @@ const RFIDTest = ({ onLogout }) => {
                             variant="outlined"
                             fullWidth
                             name="RFID"
-                            value={formData.RFID}
+                            value={rfid}
                             onChange={rfidScanInputValueChangeHandler}
                             InputProps={{
                               startAdornment: (
