@@ -149,7 +149,12 @@
     transform: translateY(-2px);
   }
   
-  .clear-button {
+  .clearFilter-button-div{
+    width: 100px !important;
+    border-radius: 10px !important;
+
+  }
+  .clearFilter-button {
     height: 40px;
     border-radius: 10px !important;
     white-space: nowrap;

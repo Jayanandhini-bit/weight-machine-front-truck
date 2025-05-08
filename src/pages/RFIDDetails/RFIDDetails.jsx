@@ -331,6 +331,20 @@ const RFIDDetails = ({ onLogout }) => {
     },
   }
 
+  const clearButtonVariants = {
+    hover: {
+      scale: 1.02,
+      boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.1)",
+      transition: {
+        type: "spring",
+        stiffness: 400,
+      },
+    },
+    tap: {
+      scale: 0.95,
+    },
+  }
+
   // Mock data for development (remove in production)
   useEffect(() => {
 
@@ -501,13 +515,13 @@ const RFIDDetails = ({ onLogout }) => {
                       </div>
                     </div>
 
-                    <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
+                    <motion.div variants={clearButtonVariants} whileHover="hover" whileTap="tap" className="clearFilter-button-div">
                       <Button
                         variant="outlined"
                         color="secondary"
                         onClick={clearFilters}
                         startIcon={<ClearIcon />}
-                        className="clear-button"
+                        className="clearFilter-button"
                       >
                         Clear Filters
                       </Button>
