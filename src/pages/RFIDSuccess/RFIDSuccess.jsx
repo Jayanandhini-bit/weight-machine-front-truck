@@ -22,6 +22,9 @@ const RFIDSuccess = ({ onLogout }) => {
   const [loading, setLoading] = useState(true)
   const [driver, setDriver] = useState(null)
 
+  // Base 64 Prefix
+  const base64Prefix = "data:image/png;base64,"
+
   // Get RFID and Roll Number from location state
   const rfidNumber = location.state?.RFID
   const driverRollNumber = location.state?.ROLL_NO
@@ -29,11 +32,11 @@ const RFIDSuccess = ({ onLogout }) => {
   // Fetch driver data based on roll number
   useEffect(() => {
     // Simulate API call delay
-    const timer = setTimeout(() => {
+    const timer = setTimeout(async () => {
       // In a real app, this would be an API call
-      const fetchedDriver = RFIDRoutes.getFilteredRFIDData(rfidNumber, driverRollNumber)
-
-      setDriver(fetchedDriver)
+      const fetchedDriver = await RFIDRoutes.getFilteredRFIDData(rfidNumber, driverRollNumber)
+      console.log(fetchedDriver.data)
+      setDriver(fetchedDriver.data)
       setLoading(false)
     }, 1500)
 
@@ -137,12 +140,12 @@ const RFIDSuccess = ({ onLogout }) => {
                     ) : (
                       <div className="driver-details">
                         <motion.div className="driver-photo-container" variants={photoVariants}>
-                          <Avatar src={driver.photo} alt={driver.name} className="driver-photo" />
+                          <Avatar src={`${base64Prefix}${driver?.DRIVER_PHOTO}`} alt={driver?.DRIVER_NAME} className="driver-photo" />
                         </motion.div>
 
                         <motion.div className="driver-info" variants={itemVariants}>
                           <Typography variant="h5" className="driver-name">
-                            {driver.name}
+                            {driver?.DRIVER_NAME}
                           </Typography>
 
                           <Divider className="my-3" />
@@ -160,7 +163,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 RFID Number
                               </Typography>
                               <Typography variant="body1" className="info-value">
-                                {rfidNumber}
+                                {driver?.DRIVER_RFID}
                               </Typography>
                             </div>
                           </motion.div>
@@ -178,7 +181,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 Driver Roll Number
                               </Typography>
                               <Typography variant="body1" className="info-value">
-                                {driverRollNumber}
+                                {driver?.DRIVER_ROLL_NO}
                               </Typography>
                             </div>
                           </motion.div>
@@ -196,7 +199,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 Address
                               </Typography>
                               <Typography variant="body1" className="info-value">
-                                {driver.address}
+                                {driver?.DRIVER_ADDRESS}
                               </Typography>
                             </div>
                           </motion.div>
@@ -214,7 +217,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 Phone Number
                               </Typography>
                               <Typography variant="body1" className="info-value">
-                                {driver.phone}
+                                {driver?.DRIVER_PHONE_NUMBER}
                               </Typography>
                             </div>
                           </motion.div>

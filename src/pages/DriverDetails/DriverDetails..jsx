@@ -725,13 +725,13 @@ const DriverDetails = ({ onLogout }) => {
                         onChange={handleEndDateChange}
                       />
                     </div>
-                    <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
+                    <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap" className="clearFilterDriver-button-div">
                       <Button
                         variant="outlined"
                         color="secondary"
                         onClick={clearFilters}
                         startIcon={<ClearIcon />}
-                        className="clear-button"
+                        className="clearFilterDriver-button"
                       >
                         Clear Filters
                       </Button>
