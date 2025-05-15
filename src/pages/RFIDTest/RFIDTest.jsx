@@ -22,14 +22,8 @@ const RFIDTest = ({ onLogout }) => {
   // State for RFID detection and form
   const [rfidDetected, setRfidDetected] = useState(false)
   const [isScanning, setIsScanning] = useState(false)
-<<<<<<< Updated upstream
   const [rfid, setRFID] = useState("")
   const [rfidData, setRFIDData] = useState(null)
-=======
-  const [formData, setFormData] = useState(null)
-
-
->>>>>>> Stashed changes
 
   //Ref for RFID input ref
   const rfidInputRef  = useRef()
@@ -291,4 +285,4 @@ const rfidScanInputValueChangeHandler = (e) => {
   )
 }
 
-export default RFIDTest
+export default RFIDTest;
