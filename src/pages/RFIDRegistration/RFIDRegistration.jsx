@@ -270,7 +270,7 @@ const RFIDRegistration = ({ onLogout }) => {
             <motion.div className="rfid-registration-header" variants={itemVariants}>
               <div className="d-flex align-items-center">
                 <div className="rfid-icon-wrapper">
-                  <NfcIcon className="rfid-icon" />
+                  <NfcIcon className="rfid-icons" />
                 </div>
                 <div>
                   <h2 className="mb-0">RFID Registration</h2>
