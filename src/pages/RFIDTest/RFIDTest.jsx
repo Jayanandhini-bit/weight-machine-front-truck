@@ -29,14 +29,6 @@ const RFIDTest = ({ onLogout }) => {
   const [rfid, setRFID] = useState(null)
   const [rfidData, setRFIDData] = useState(null)
   
-  const [rfidData, setRFIDData] = useState(null)
-  
-
-
-
-
-
-
 
   //Ref for RFID input ref
   const rfidInputRef  = useRef()
