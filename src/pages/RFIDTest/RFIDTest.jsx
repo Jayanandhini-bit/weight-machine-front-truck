@@ -8,16 +8,12 @@ import { toast,Bounce, ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
 import NfcIcon from "@mui/icons-material/Nfc"
 import TouchAppIcon from "@mui/icons-material/TouchApp"
-import HowToRegIcon from "@mui/icons-material/HowToReg"
-import PersonIcon from "@mui/icons-material/Person"
-
 import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
 import "../RFIDRegistration/RFIDRegistration.css"
 import rfidImage from "/assets/RFID.png"
 import RFIDRoutes from "../../services/rfidApi"
-import axios from "axios"
-import { dark } from "@mui/material/styles/createPalette"
+
 
 const RFIDTest = ({ onLogout }) => {
   const navigate = useNavigate()
@@ -108,7 +104,6 @@ const simulateRFIDDetection = () => {
 
 
 const rfidScanInputValueChangeHandler = (e) => {
-
    setRFID(e.target.value)
 }
 
@@ -290,4 +285,4 @@ const rfidScanInputValueChangeHandler = (e) => {
   )
 }
 
-export default RFIDTest
+export default RFIDTest;

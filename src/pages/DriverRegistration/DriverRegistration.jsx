@@ -125,9 +125,6 @@ const DriverRegistration = ({ onLogout }) => {
         })
         return
       }
-
-     
-
       // Create preview URL
 
     }

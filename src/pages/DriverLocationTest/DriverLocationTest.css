@@ -1,0 +1,141 @@
+.driver-location-test-container {
+    padding: 20px 0;
+  }
+  
+  .search-paper {
+    padding: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .search-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .location-icon-container {
+    background-color: #4361ee;
+    color: white;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+  }
+  
+  .location-icon {
+    font-size: 35px !important;
+  }
+  
+  .search-title {
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #2d3748;
+  }
+  
+  .search-description {
+    color: #718096;
+    margin-bottom: 30px;
+    max-width: 600px;
+  }
+  
+  .search-form {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .search-input {
+    width: 100%;
+  }
+  
+  .search-button-container {
+    width: 100%;
+  }
+  
+  .search-button {
+    width: 100%;
+    height: 50px;
+    font-weight: 600;
+    text-transform: none;
+    font-size: 16px;
+    background-color: #4361ee;
+    box-shadow: 0 4px 14px rgba(67, 97, 238, 0.3);
+  }
+  
+  .driver-info-paper {
+    padding: 20px;
+    border-radius: 15px;
+  }
+  
+  .recent-drivers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .recent-driver-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .driver-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #4361ee;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 15px;
+  }
+  
+  .driver-details {
+    flex: 1;
+  }
+  
+  /* Responsive styles */
+  @media (max-width: 768px) {
+    .search-paper {
+      padding: 20px;
+    }
+  
+    .location-icon-container {
+      width: 60px;
+      height: 60px;
+    }
+  
+    .location-icon {
+      font-size: 30px !important;
+    }
+  
+    .search-title {
+      font-size: 1.5rem;
+    }
+  
+    .search-form {
+      flex-direction: column;
+    }
+  
+    .search-button-container {
+      margin-top: 10px;
+    }
+  }
+  

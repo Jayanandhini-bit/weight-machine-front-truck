@@ -14,8 +14,10 @@ import PersonIcon from "@mui/icons-material/Person"
 import PeopleIcon from "@mui/icons-material/People"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown" // For dropdown indicator
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration" // For Registration parent menu
+import BusinessCenterIcon from "@mui/icons-material/BusinessCenter" // For BMC menu items
 import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted" // For Details parent menu
 import NfcIcon from "@mui/icons-material/Nfc" // For RFID menu item
+import LocationOnIcon from "@mui/icons-material/LocationOn" // For Driver Location Test
 import "./Sidebar.css"
 
 const Sidebar = ({ onLogout }) => {
@@ -38,9 +40,9 @@ const Sidebar = ({ onLogout }) => {
   // Set initial open state based on current location
   useEffect(() => {
     setOpenMenus({
-      registration: isInSection(["/truck-registration", "/driver-registration","/rfid-registration"]),
-      details: isInSection(["/truck-details", "/driver-details","/rfid-details"]),
-      test:isInSection(["/test-rfid"])
+      registration: isInSection(["/truck-registration", "/driver-registration","/rfid-registration","/bmc-registration"]),
+      details: isInSection(["/truck-details", "/driver-details","/rfid-details","/bmc-details"]),
+      test:isInSection(["/test-rfid","/test/driver-location"])
     })
   }, [location.pathname]) // Add location.pathname as a dependency
 
@@ -167,7 +169,7 @@ const Sidebar = ({ onLogout }) => {
             <li className="mb-2">
               <div
                 className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${
-                  isInSection(["/truck-registration", "/driver-registration", "/rfid-registration"]) ? "active" : ""
+                  isInSection(["/truck-registration", "/driver-registration", "/rfid-registration","/bmc-registration"]) ? "active" : ""
                 }`}
                 onClick={() => toggleDropdown("registration")}
               >
@@ -232,6 +234,18 @@ const Sidebar = ({ onLogout }) => {
                           <span>RFID Registration</span>
                         </Link>
                       </li>
+                       <li className="mb-1">
+                        <Link
+                          to="/bmc-registration"
+                          className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                            location.pathname === "/bmc-registration" ? "active" : ""
+                          }`}
+                          onClick={closeSidebarOnMobile}
+                        >
+                          <NfcIcon className="me-2" />
+                          <span>BMC Registration</span>
+                        </Link>
+                      </li>
                     </ul>
                   </motion.div>
                 )}
@@ -242,7 +256,7 @@ const Sidebar = ({ onLogout }) => {
             <li className="mb-2">
               <div
                 className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${
-                  isInSection(["/truck-details", "/driver-details", "/rfid-details"]) ? "active" : ""
+                  isInSection(["/truck-details", "/driver-details", "/rfid-details", "/bmc-details"]) ? "active" : ""
                 }`}
                 onClick={() => toggleDropdown("details")}
               >
@@ -307,6 +321,18 @@ const Sidebar = ({ onLogout }) => {
                           <span>RFID Details</span>
                         </Link>
                       </li>
+                        <li className="mb-1">
+                        <Link
+                          to="/bmc-details"
+                          className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                            location.pathname === "/bmc-details" ? "active" : ""
+                          }`}
+                          onClick={closeSidebarOnMobile}
+                        >
+                          <BusinessCenterIcon className="me-2" />
+                          <span>BMC Details</span>
+                        </Link>
+                      </li>
                     </ul>
                   </motion.div>
                 )}
@@ -317,7 +343,7 @@ const Sidebar = ({ onLogout }) => {
               <li className="mb-2">
               <div
                 className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${
-                  isInSection(["/test-rfid"]) ? "active" : ""
+                  isInSection(["/test-rfid", "/test/driver-location"]) ? "active" : ""
                 }`}
                 onClick={() => toggleDropdown("test")}
               >
@@ -355,6 +381,18 @@ const Sidebar = ({ onLogout }) => {
                         >
                           <NfcIcon className="me-2" />
                           <span>Test RFID</span>
+                        </Link>
+                      </li>
+                      <li className="mb-1">
+                        <Link
+                          to="/test/driver-location"
+                          className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                            location.pathname === "/test/driver-location" ? "active" : ""
+                          }`}
+                          onClick={closeSidebarOnMobile}
+                        >
+                        <LocationOnIcon className="me-2" />
+                          <span>Test Driver Location</span>
                         </Link>
                       </li>
                     </ul>
