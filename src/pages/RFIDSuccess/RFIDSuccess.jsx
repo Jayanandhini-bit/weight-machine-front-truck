@@ -22,12 +22,9 @@ const RFIDSuccess = ({ onLogout }) => {
   const [loading, setLoading] = useState(true)
   const [driver, setDriver] = useState(null)
 
-<<<<<<< HEAD
   // Base 64 Prefix
   const base64Prefix = "data:image/png;base64,"
 
-=======
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
   // Get RFID and Roll Number from location state
   const rfidNumber = location.state?.RFID
   const driverRollNumber = location.state?.ROLL_NO
@@ -35,19 +32,11 @@ const RFIDSuccess = ({ onLogout }) => {
   // Fetch driver data based on roll number
   useEffect(() => {
     // Simulate API call delay
-<<<<<<< HEAD
     const timer = setTimeout(async () => {
       // In a real app, this would be an API call
       const fetchedDriver = await RFIDRoutes.getFilteredRFIDData(rfidNumber, driverRollNumber)
       console.log(fetchedDriver.data)
       setDriver(fetchedDriver.data)
-=======
-    const timer = setTimeout(() => {
-      // In a real app, this would be an API call
-      const fetchedDriver = RFIDRoutes.getFilteredRFIDData(rfidNumber, driverRollNumber)
-
-      setDriver(fetchedDriver)
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
       setLoading(false)
     }, 1500)
 
@@ -151,20 +140,12 @@ const RFIDSuccess = ({ onLogout }) => {
                     ) : (
                       <div className="driver-details">
                         <motion.div className="driver-photo-container" variants={photoVariants}>
-<<<<<<< HEAD
                           <Avatar src={`${base64Prefix}${driver?.DRIVER_PHOTO}`} alt={driver?.DRIVER_NAME} className="driver-photo" />
-=======
-                          <Avatar src={driver.photo} alt={driver.name} className="driver-photo" />
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
                         </motion.div>
 
                         <motion.div className="driver-info" variants={itemVariants}>
                           <Typography variant="h5" className="driver-name">
-<<<<<<< HEAD
                             {driver?.DRIVER_NAME}
-=======
-                            {driver.name}
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
                           </Typography>
 
                           <Divider className="my-3" />
@@ -182,11 +163,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 RFID Number
                               </Typography>
                               <Typography variant="body1" className="info-value">
-<<<<<<< HEAD
                                 {driver?.DRIVER_RFID}
-=======
-                                {rfidNumber}
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
                               </Typography>
                             </div>
                           </motion.div>
@@ -204,11 +181,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 Driver Roll Number
                               </Typography>
                               <Typography variant="body1" className="info-value">
-<<<<<<< HEAD
                                 {driver?.DRIVER_ROLL_NO}
-=======
-                                {driverRollNumber}
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
                               </Typography>
                             </div>
                           </motion.div>
@@ -226,11 +199,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 Address
                               </Typography>
                               <Typography variant="body1" className="info-value">
-<<<<<<< HEAD
                                 {driver?.DRIVER_ADDRESS}
-=======
-                                {driver.address}
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
                               </Typography>
                             </div>
                           </motion.div>
@@ -248,11 +217,7 @@ const RFIDSuccess = ({ onLogout }) => {
                                 Phone Number
                               </Typography>
                               <Typography variant="body1" className="info-value">
-<<<<<<< HEAD
                                 {driver?.DRIVER_PHONE_NUMBER}
-=======
-                                {driver.phone}
->>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
                               </Typography>
                             </div>
                           </motion.div>
