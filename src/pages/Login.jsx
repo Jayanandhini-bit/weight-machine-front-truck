@@ -3,10 +3,11 @@
 import { useState, useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { TextField, Button, CircularProgress, Alert } from "@mui/material"
-import {authAxios}  from "../api/axiosInstance"
 import { toast,Bounce, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import "./Auth.css"
+import api from "../api/axios"
+import AuthRoutes from "../services/auth";
 
 const Login = ({ onLogin, isAuthenticated, dashboardNavigateHandler }) => {
   const navigate = useNavigate()
@@ -36,19 +37,21 @@ const Login = ({ onLogin, isAuthenticated, dashboardNavigateHandler }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-
+  console.log(formData)
     try {
-      const response = await authAxios.post("/login", formData);
+      const response = await AuthRoutes.loginApi(formData);
   
-      setData(response.data);
+      setData(response);
      
-      if (response.data.success == true) { 
-        const token = response.data.token;
+      if (response.success == true) { 
+        const token = response.token;
 
         localStorage.setItem("token", token)
+
         onLogin()
         dashboardNavigateHandler()
-        toast.success(`${response.data.message}`, {
+
+        toast.success(`${response.message}`, {
           position: "top-right",
           autoClose: 5000,
           hideProgressBar: false,
@@ -66,10 +69,8 @@ const Login = ({ onLogin, isAuthenticated, dashboardNavigateHandler }) => {
       }
      
     } catch(error){
-    
-      
         const errorMessage = error.response?.data?.message || "";
-        toast.error(`${errorMessage}`, {
+        toast.error(`${errorMessage || "Please try again later. something error occured."}`, {
           position: "top-right",
           autoClose: 5000,
           hideProgressBar: false,
@@ -80,9 +81,6 @@ const Login = ({ onLogin, isAuthenticated, dashboardNavigateHandler }) => {
           theme: "dark",
           transition: Bounce,
           });
-      
-
-     
     } finally {
       setLoading(false);
     }
@@ -122,6 +120,7 @@ const Login = ({ onLogin, isAuthenticated, dashboardNavigateHandler }) => {
             name="password"
             type="password"
             value={formData.password}
+
             onChange={handleChange}
             required
             fullWidth

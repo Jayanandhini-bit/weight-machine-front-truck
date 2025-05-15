@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { TextField, Button, CircularProgress, Alert } from "@mui/material"
-import { authAxios } from "../api/axiosInstance"
 import { toast,Bounce, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import "./Auth.css"
+import AuthRoutes from "../services/auth";
 
 const Register = ({isAuthenticated}) => {
   const navigate = useNavigate()
@@ -48,8 +48,8 @@ const Register = ({isAuthenticated}) => {
     setLoading(true);
 
     try {
-      const response = await authAxios.post("/register", formData);
-      toast.success(`${response.data.message}`, {
+      const response = await AuthRoutes.registerApi(formData);
+      toast.success(`${response.message}`, {
         position: "top-right",
         autoClose: 5000,
         hideProgressBar: false,
@@ -67,7 +67,8 @@ const Register = ({isAuthenticated}) => {
         });
         
     } catch (error) {
-      const errorMessage = error.response?.data?.error || "An error occurred. Please try again.";
+      console.log(error.response?.error)
+      const errorMessage = error.response?.data?.error|| "An error occurred. Please try again.";
       toast.error(`${errorMessage}`, {
         position: "top-right",
         autoClose: 5000,

@@ -19,6 +19,7 @@ import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
 import "./DriverRegistration.css"
 import axios from "axios"
+import driverRoutes from "../../services/driverApi"
 
 const DriverRegistration = ({ onLogout }) => {
   const fileInputRef = useRef(null)
@@ -30,7 +31,7 @@ const DriverRegistration = ({ onLogout }) => {
     DriverPhoneNumber:"",
     DriverAddress: "",
     DriverLicenseNumber:"",
-    DriverRFID: "",
+    DriverRollNo: "",
     DriverPhoto:"",
   })
 
@@ -73,10 +74,10 @@ const DriverRegistration = ({ onLogout }) => {
 
   // Generate a random 8-digit RFID
   const generateRFID = () => {
-    const rfid = Math.floor(10000000 + Math.random() * 90000000).toString()
+    const rollno = Math.floor(10000000 + Math.random() * 90000000).toString()
     setFormData((prev) => ({
       ...prev,
-      DriverRFID: rfid,
+      DriverRollNo: rollno,
     }))
   }
 
@@ -124,9 +125,6 @@ const DriverRegistration = ({ onLogout }) => {
         })
         return
       }
-
-     
-
       // Create preview URL
 
     }
@@ -194,13 +192,8 @@ const DriverRegistration = ({ onLogout }) => {
     e.preventDefault()
     try{
     if (isFormValid) {
-    
-        const token=localStorage.getItem("token")
-        const response = await axios.post("http://127.0.0.1:5003/add/driver/details",formData,{
-            headers:{"Content-Type":"application/json", "Authorization":token}
-          })
-        console.log(response.data.status)
-          if(response.data?.success){
+        const response = await driverRoutes.posrDriverApi(formData)
+          if(response?.success){
             toast.success("Driver detail's registered successfully!", {
               position: "top-right",
               autoClose: 3000,
@@ -216,7 +209,7 @@ const DriverRegistration = ({ onLogout }) => {
         DriverPhoneNumber: "",
         DriverAddress: "",
         DriverLicenseNumber: "",
-        DriverRFID: "",
+        DriverRollNo: "",
         DriverPhoto: "",
       })
       setPhotoPreview("")
@@ -291,7 +284,6 @@ const DriverRegistration = ({ onLogout }) => {
     }
   }
   catch(error){
-    console.log(error.response.data.message)
     if(error.response?.status == 500){
       toast.error("Internal server error.", {
         position: "top-right",
@@ -594,8 +586,8 @@ const DriverRegistration = ({ onLogout }) => {
                             label="Driver RFID"
                             variant="outlined"
                             fullWidth
-                            name="DriverRFID"
-                            value={formData.DriverRFID}
+                            name="DriverRollNo"
+                            value={formData.DriverRollNo}
                             InputProps={{
                               readOnly: true,
                               startAdornment: (

@@ -1,0 +1,261 @@
+.rfid-registration-container {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(67, 97, 238, 0.1);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .rfid-registration-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0.05) 100%);
+    border-radius: 0 0 0 100%;
+    z-index: 0;
+  }
+  
+  .rfid-registration-header {
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .rfid-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4361ee 0%, #3a56d4 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+  }
+  
+  .rfid-icons {
+    font-size: 2rem !important;
+    color: white;
+  }
+  
+  .rfid-registration-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(45deg, #4361ee, #3a56d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .rfid-card-container {
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .rfid-animation-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+  }
+  
+  .glow-effect {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(67, 97, 238, 0.2) 0%, rgba(67, 97, 238, 0) 70%);
+    z-index: 1;
+  }
+  
+  .rfid-card {
+    position: relative;
+    z-index: 2;
+    perspective: 1000px;
+    width: 300px;
+    height: 200px;
+    margin-bottom: 2rem;
+  }
+  
+  .rfid-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+  }
+  
+  .tap-instruction {
+    text-align: center;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .tap-text {
+    font-weight: 600;
+    color: #4361ee;
+    margin-bottom: 1rem;
+  }
+  
+  .tap-icon-container {
+    margin-bottom: 1.5rem;
+  }
+  
+  .tap-icon {
+    font-size: 3rem !important;
+    color: #4361ee;
+  }
+  
+  .scan-button {
+    height: 50px;
+    border-radius: 12px !important;
+    text-transform: none !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    background: linear-gradient(45deg, #4361ee, #3a56d4) !important;
+    box-shadow: 0 8px 15px rgba(67, 97, 238, 0.2) !important;
+    transition: all 0.3s ease !important;
+    padding: 0 2rem !important;
+  }
+  
+  .scan-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(67, 97, 238, 0.3) !important;
+  }
+  
+  .rfid-form-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .rfid-form-paper {
+    padding: 2rem;
+    border-radius: 15px !important;
+  }
+  
+  .form-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    color: #4361ee;
+  }
+  
+  .rfid-input {
+    border-radius: 10px !important;
+    transition: all 0.3s ease;
+  }
+  
+  .rfid-input:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  }
+  
+  .action-button {
+    height: 45px;
+    border-radius: 10px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 0 1.5rem !important;
+  }
+  
+  .rfid-registration-footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(67, 97, 238, 0.1);
+    color: #6b7280;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Responsive styles */
+  @media (max-width: 991.98px) {
+    .rfid-registration-container {
+      padding: 2rem;
+    }
+  
+    .rfid-icon-wrapper {
+      width: 50px;
+      height: 50px;
+    }
+  
+    .rfid-icon {
+      font-size: 1.75rem !important;
+    }
+  
+    .rfid-registration-header h2 {
+      font-size: 1.5rem;
+    }
+  
+    .rfid-card {
+      width: 250px;
+      height: 170px;
+    }
+  }
+  
+  @media (max-width: 767.98px) {
+    .rfid-registration-container {
+      padding: 1.5rem;
+    }
+  
+    .rfid-registration-header {
+      margin-bottom: 2rem;
+    }
+  
+    .rfid-icon-wrapper {
+      width: 45px;
+      height: 45px;
+      margin-right: 1rem;
+    }
+  
+    .rfid-icon {
+      font-size: 1.5rem !important;
+    }
+  
+    .rfid-registration-header h2 {
+      font-size: 1.35rem;
+    }
+  
+    .rfid-card {
+      width: 200px;
+      height: 140px;
+    }
+  
+    .tap-text {
+      font-size: 1.25rem !important;
+    }
+  
+    .tap-icon {
+      font-size: 2.5rem !important;
+    }
+  }
+  
+  @media (max-width: 575.98px) {
+    .rfid-registration-container {
+      padding: 1.25rem;
+      border-radius: 15px;
+    }
+  
+    .rfid-form-paper {
+      padding: 1.5rem;
+    }
+  
+    .action-button {
+      width: 48%;
+    }
+  }
+  

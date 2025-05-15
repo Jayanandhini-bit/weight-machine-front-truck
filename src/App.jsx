@@ -13,6 +13,15 @@ import Register from "./pages/Register"
 import "./App.css"
 import DriverRegistration from "./pages/DriverRegistration/DriverRegistration"
 import DriverDetails from "./pages/DriverDetails/DriverDetails."
+import RFIDRegistration from "./pages/RFIDRegistration/RFIDRegistration"
+import RFIDSuccess from "./pages/RFIDSuccess/RFIDSuccess"
+import RFIDDetails from "./pages/RFIDDetails/RFIDDetails"
+import RFIDTest from "./pages/RFIDTest/RFIDTest"
+import DriverLocationViewer from "./pages/DriverLocationViewer/DriverLocationViewer"
+import DriverLocationTest from "./pages/DriverLocationTest/DriverLocationTest"
+import ElectronInfo from "./components/ElectronInfo/ElectronInfo"
+import BMCRegistration from "./pages/BMCRegistration/BMCRegistration"
+import BMCDetails from "./pages/BMCDetails/BMCDetails"
 
 function App() {
   // Simple auth state (would be replaced with Redux later)
@@ -83,6 +92,22 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
           />
+             <Route
+            path="/rfid-registration"
+            element={
+              <ProtectedRoute>
+                <RFIDRegistration onLogout={logout} />
+              </ProtectedRoute>
+            }
+            />
+              <Route
+            path="/bmc-registration"
+            element={
+              <ProtectedRoute>
+                <BMCRegistration onLogout={logout} />
+              </ProtectedRoute>
+            }
+            />
            <Route
             path="/truck-details"
             element={
@@ -99,6 +124,63 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
           />
+            <Route
+            path="/rfid-details"
+            element={
+              <ProtectedRoute>
+                <RFIDDetails onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+           <Route
+            path="/bmc-details"
+            element={
+              <ProtectedRoute>
+                <BMCDetails onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/test-rfid"
+            element={
+              <ProtectedRoute>
+                <RFIDTest onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/test/driver-location"
+            element={
+              <ProtectedRoute>
+                <DriverLocationTest onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+           <Route
+            path="/test/driver-location/:driver_id"
+            element={
+              <ProtectedRoute>
+                <DriverLocationViewer onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/rfid-success"
+            element={
+              <ProtectedRoute>
+                <RFIDSuccess onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />
+          {/*Debug route for Electron info */}
+        <Route
+        path="/debug/electron"
+        element={
+          // <ProtectedRoute>
+            <ElectronInfo />
+          // </ProtectedRoute>
+        }
+      />
         </Routes>
       </Router>
     </ThemeProvider>

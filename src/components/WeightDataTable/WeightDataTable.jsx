@@ -9,7 +9,7 @@ import { Button, CircularProgress } from "@mui/material"
 import "./WeightDataTable.css"
 import { toast, Bounce, ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
-import axios from "axios"
+import weightMachineRoutes from "../../services/weightApi"
 
 const WeightDataTable = () => {
   const [weightData, setWeightData] = useState([])
@@ -22,18 +22,8 @@ const WeightDataTable = () => {
 
   useEffect(() => {
     const RunSerialReader = async () => {
-      const token = localStorage.getItem("token")
       try {
-        const response = await axios.post(
-          "http://127.0.0.1:5001/start_serial_reader",
-          {},
-          {
-            headers: {
-              Authorization: token,
-              "Content-Type": "application/json",
-            },
-          },
-        )
+       const response = await weightMachineRoutes.startSerialReaderApi();
       } catch (error) {
         const errorMessage = "Unable to start serial try again later."
         if (!toast.isActive("serial-error")) {
@@ -58,16 +48,11 @@ const WeightDataTable = () => {
 
   const ReadWeightData = async () => {
     setLoading(true)
-    const token = localStorage.getItem("token")
+   
     try {
-      const response = await axios.get("http://127.0.0.1:5001/weights/datas", {
-        headers: {
-          Authorization: token,
-          "Content-Type": "application/json",
-        },
-      })
-      setWeightData(response.data.data)
-      setTotalPages(Math.ceil(response.data.data.length / itemsPerPage))
+     const response = await weightMachineRoutes.getWeighttMachineDataApi()
+      setWeightData(response.data)
+      setTotalPages(Math.ceil(response.data.length / itemsPerPage))
       console.log(response.data.data)
     } catch (error) {
       const errorMessage = "Unable to load weight data."
