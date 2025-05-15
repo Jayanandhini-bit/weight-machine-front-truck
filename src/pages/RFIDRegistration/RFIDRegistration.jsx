@@ -224,7 +224,11 @@ const RFIDRegistration = ({ onLogout }) => {
     }
     catch(error){
    const errorMessage = error.response.data.message;
+<<<<<<< HEAD
    toast.error(`${errorMessage || "Something error occured please try again later"}`, {
+=======
+   toast.success(`${errorMessage || "Something error occured please try again later"}`, {
+>>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
     position: "top-right",
     autoClose: 5000,
     hideProgressBar: false,
@@ -270,7 +274,11 @@ const RFIDRegistration = ({ onLogout }) => {
             <motion.div className="rfid-registration-header" variants={itemVariants}>
               <div className="d-flex align-items-center">
                 <div className="rfid-icon-wrapper">
+<<<<<<< HEAD
                   <NfcIcon className="rfid-icons" />
+=======
+                  <NfcIcon className="rfid-icon" />
+>>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
                 </div>
                 <div>
                   <h2 className="mb-0">RFID Registration</h2>

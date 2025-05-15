@@ -38,7 +38,11 @@
     box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
   }
   
+<<<<<<< HEAD
   .rfid-icons {
+=======
+  .rfid-icon {
+>>>>>>> 05ad71cf71e2bb06dcb0cdd98ff35cd9dda545f9
     font-size: 2rem !important;
     color: white;
   }
