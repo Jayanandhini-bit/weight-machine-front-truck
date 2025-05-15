@@ -165,6 +165,7 @@ const RFIDDetails = ({ onLogout }) => {
 
     return rfidData.filter(
       (item) =>
+        item.RFID_ID.toString().toLowerCase().includes(searchTerm.toLowerCase()) ||
         item.RFID.toString().toLowerCase().includes(searchTerm.toLowerCase()) ||
         item.ROLL_NO.toString().toLowerCase().includes(searchTerm.toLowerCase()) ||
         item.HOLDER_NAME.toLowerCase().includes(searchTerm.toLowerCase()),
@@ -331,6 +332,20 @@ const RFIDDetails = ({ onLogout }) => {
     },
   }
 
+  const clearFilterButtonVariants = {
+    hover: {
+      scale: 1.02,
+      boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.1)",
+      transition: {
+        type: "spring",
+        stiffness: 400,
+      },
+    },
+    tap: {
+      scale: 0.95,
+    },
+  }
+
   // Mock data for development (remove in production)
   useEffect(() => {
 
@@ -437,7 +452,7 @@ const RFIDDetails = ({ onLogout }) => {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="advanced-filters">
-                    <div className="filter-row">
+                    <div className="filter-row d-none">
                       <div className="filter-input-container">
                         <label htmlFor="rfid-id-filter">RFID ID</label>
                         <TextField
@@ -501,13 +516,13 @@ const RFIDDetails = ({ onLogout }) => {
                       </div>
                     </div>
 
-                    <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
+                    <motion.div variants={clearFilterButtonVariants} whileHover="hover" whileTap="tap" className="clearFilterRFID-button-div">
                       <Button
                         variant="outlined"
                         color="secondary"
                         onClick={clearFilters}
                         startIcon={<ClearIcon />}
-                        className="clear-button"
+                        className="clearFilterRFID-button"
                       >
                         Clear Filters
                       </Button>

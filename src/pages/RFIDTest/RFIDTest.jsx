@@ -26,9 +26,8 @@ const RFIDTest = ({ onLogout }) => {
   // State for RFID detection and form
   const [rfidDetected, setRfidDetected] = useState(false)
   const [isScanning, setIsScanning] = useState(false)
-  const [rfid, setRFID] = useState(null)
+  const [rfid, setRFID] = useState("")
   const [rfidData, setRFIDData] = useState(null)
-  
 
   //Ref for RFID input ref
   const rfidInputRef  = useRef()
@@ -39,56 +38,79 @@ useEffect(() => {
       const response = await RFIDRoutes.getRFIDData();
       
     if(response.success){
-        setRFIDData(response)
+        setRFIDData(response.data)
         console.log(response)
       }
     }
     catch(error){
   console.log(error)
   }
+  }
 
   getData()
-
 },[])
 
-useEffect(()=>{
-const filterData = ()=>{
-  console.log(rfidData)
-  console.log(rfid)
-  const checkRFID= rfidData?.filter(data=> data.RFID === rfid)
-  if(checkRFID?.length > 0){
-    toast.success("Successfully Got RFID Details",{
-      position: "top-right",
-      autoClose:5000,
-      hideProcessBar: false,
-      colseOnClick:false,
-      pauseOnHover:true,
-      draggable:true,
-      progress: undefined,
-      theme:"dark",
-      transition: Bounce,
-     })
-  }
-  else{
-    toast.error("RFID not REGISTERED",{
-      position: "top-right",
-      autoClose:5000,
-      hideProcessBar: false,
-      colseOnClick:false,
-      pauseOnHover:true,
-      draggable:true,
-      progress: undefined,
-      theme:"dark",
-      transition: Bounce,
-     })
-     
-     console.log("checkRFID",checkRFID)
-  }
+const simulateRFIDDetection = () => {
+  setIsScanning(true)
+
+  rfidInputRef.current?.focus()
+
+  setTimeout(() => {
+    const rfidValue = rfidInputRef.current?.value
+    setRFID(rfidValue)
+    console.log(rfidValue)
+    if (rfidValue?.length > 0) {
+      setRfidDetected(true)
+      const checkRFID = rfidData?.filter(data=> data.RFID === rfidValue)
+      console.log(checkRFID)
+      if(checkRFID.length > 0){
+      toast.success("RFID card detected successfully!", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      })
+      setIsScanning(false)
+      setRFID("")
+    }
+    else{
+      toast.error("RFID card not detected. Please check RFID card.", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      })
+      setIsScanning(false)
+      setRFID("")
+    }
+    } else {
+      toast.error("RFID card not detected. Please check RFID card.", {
+        position: "top-right",
+        autoClose: 3000,
+      })
+      setIsScanning(false)
+    }
+
+    setIsScanning(false)
+  }, 3000)
 }
-  filterData()
 
 
-},[rfid])
+
+const rfidScanInputValueChangeHandler = (e) => {
+
+   setRFID(e.target.value)
+}
 
   // Animation variants
   const cardVariants = {
@@ -154,45 +176,6 @@ const filterData = ()=>{
     },
   }
 
-  const simulateRFIDDetection = () => {
-    setIsScanning(true)
-
-    rfidInputRef.current?.focus()
-  
-    setTimeout(() => {
-      const rfidValue = rfidInputRef.current?.value
-      console.log(rfidValue)
-      if (rfidValue?.length > 0) {
-        setFormData((prev) => ({ ...prev, RFID: rfidValue }))
-        setRfidDetected(true)
-        const checkRFID= rfidData?.filter(data=> data.RFID === rfid)
-        console.log(checkRFID)
-        toast.success("RFID card detected successfully!", {
-          position: "top-right",
-          autoClose: 3000,
-        })
-        setIsScanning(false)
-      } else {
-        toast.error("RFID not detected. Please try again.", {
-          position: "top-right",
-          autoClose: 3000,
-        })
-        setIsScanning(false)
-      }
-  
-      setIsScanning(false)
-    }, 3000)
-  }
-  
-  
-
- const rfidScanInputValueChangeHandler = (e) => {
-
-     setRFID(e.target.value)
-  }
-
-
-
   return (
     <div className="app-container">
       <Sidebar onLogout={onLogout} />
@@ -208,7 +191,7 @@ const filterData = ()=>{
             <motion.div className="rfid-registration-header" variants={itemVariants}>
               <div className="d-flex align-items-center">
                 <div className="rfid-icon-wrapper">
-                  <NfcIcon className="rfid-icon" />
+                  <NfcIcon className="rfid-icons" />
                 </div>
                 <div>
                   <h2 className="mb-0">RFID Registration</h2>
