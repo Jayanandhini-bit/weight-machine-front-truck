@@ -12,14 +12,14 @@ import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline"
 import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
 import "./BMCRegistration.css"
+import bmcRoutes from "../../services/bmcApi"
 
 const BMCRegistration = ({ onLogout }) => {
   // Form state
   const [formData, setFormData] = useState({
     BMCCode: "",
     BMCName: "",
-  })
-
+  });
   // Validation state
   const [validation, setValidation] = useState({
     BMCCode: {
@@ -83,10 +83,9 @@ const BMCRegistration = ({ onLogout }) => {
 
     try {
       if (isFormValid) {
-        // In a real app, you would call your API here
-        // const response = await bmcRoutes.postBMCApi(formData)
-
+         const response = await bmcRoutes.postBMCApi(formData)
         // Simulating API call success
+        if (response?.success){
         toast.success("BMC registered successfully!", {
           position: "top-right",
           autoClose: 3000,
@@ -94,7 +93,8 @@ const BMCRegistration = ({ onLogout }) => {
           closeOnClick: true,
           pauseOnHover: true,
           draggable: true,
-        })
+        });
+      }
 
         // Reset form after successful submission
         setFormData({
@@ -149,7 +149,7 @@ const BMCRegistration = ({ onLogout }) => {
           draggable: true,
         })
       } else if (error.response?.status == 400) {
-        toast.error("BMC code already exists.", {
+        toast.error(`${error.response.data.message}`, {
           position: "top-right",
           autoClose: 3000,
           hideProgressBar: false,

@@ -38,43 +38,19 @@ import ClearIcon from "@mui/icons-material/Clear"
 import Sidebar from "../../components/Sidebar/Sidebar"
 import Header from "../../components/Header/Header"
 import "./BMCDetails.css"
+import bmcRoutes from "../../services/bmcApi"
+
 
 const BMCDetails = ({ onLogout }) => {
   // State for BMC data
-  const [bmcData, setBmcData] = useState([
-    // Mock data for demonstration
-    {
-      BMC_ID: 1,
-      BMC_CODE: "BMC001",
-      BMC_NAME: "Central BMC",
-      INSERT_TIME: "2023-05-15T10:30:00",
-    },
-    {
-      BMC_ID: 2,
-      BMC_CODE: "BMC002",
-      BMC_NAME: "Northern BMC",
-      INSERT_TIME: "2023-05-16T11:45:00",
-    },
-    {
-      BMC_ID: 3,
-      BMC_CODE: "BMC003",
-      BMC_NAME: "Southern BMC",
-      INSERT_TIME: "2023-05-17T09:15:00",
-    },
-    {
-      BMC_ID: 4,
-      BMC_CODE: "BMC004",
-      BMC_NAME: "Eastern BMC",
-      INSERT_TIME: "2023-05-18T14:20:00",
-    },
-    {
-      BMC_ID: 5,
-      BMC_CODE: "BMC005",
-      BMC_NAME: "Western BMC",
-      INSERT_TIME: "2023-05-19T16:10:00",
-    },
-  ])
+  // const [bmcData, setBmcData] = useState([
+  //   BMC_CODE:"",
+  //   BMC_NAME:""
+  // ])
+  const [bmcData, setBmcData] = useState(null);
   const [loading, setLoading] = useState(false)
+
+
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1)
@@ -90,6 +66,7 @@ const BMCDetails = ({ onLogout }) => {
   const [updateModalOpen, setUpdateModalOpen] = useState(false)
   const [selectedBMC, setSelectedBMC] = useState(null)
   const [bmcId, setBmcId] = useState(null)
+
   const [formData, setFormData] = useState({
     BMCCode: "",
     BMCName: "",
@@ -108,7 +85,28 @@ const BMCDetails = ({ onLogout }) => {
       touched: false,
     },
   })
-
+  useEffect(()=>{ 
+    const token = localStorage.getItem("token");
+    const getBMCData = async () =>{
+      try {
+        const response = await bmcRoutes.getBMCApi();
+        setBmcData(response.data); 
+      } catch (error) {
+            toast.error("Unable to load BMC details", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "dark",
+                transition: Bounce,
+            });
+      }
+    }
+    getBMCData()
+  },[loading])
   // Apply filters to data
   const filteredData = useMemo(() => {
     return bmcData?.filter((bmc) => {
@@ -198,6 +196,7 @@ const BMCDetails = ({ onLogout }) => {
       setLoading(false)
       toast.success("Data refreshed successfully!", {
         position: "top-right",
+
         autoClose: 3000,
       })
     }, 1000)
@@ -224,19 +223,14 @@ const BMCDetails = ({ onLogout }) => {
   // Delete BMC
   const deleteBMC = async (id) => {
     try {
-      // In a real app, you would call your API here
-      // const response = await bmcRoutes.deleteBMCApi(id)
-
-      // Simulating API call success
+       const response = await bmcRoutes.deleteBMCApi(id)
+       if(response?.success){
       setLoading(true)
 
       // Simulate API delay
       setTimeout(() => {
-        // Remove the BMC from the state
-        setBmcData(bmcData.filter((bmc) => bmc.BMC_ID !== id))
-
         setLoading(false)
-        toast.success("BMC deleted successfully", {
+        toast.success("BMC details deleted successfully", {
           position: "top-right",
           autoClose: 3000,
           hideProgressBar: false,
@@ -247,6 +241,7 @@ const BMCDetails = ({ onLogout }) => {
           transition: Bounce,
         })
       }, 1000)
+    }
     } catch (error) {
       if (error.response?.status == 404) {
         toast.error("BMC Not Found", { position: "top-right", autoClose: 3000 })
@@ -274,6 +269,7 @@ const BMCDetails = ({ onLogout }) => {
       BMCCode: bmc.BMC_CODE,
       BMCName: bmc.BMC_NAME,
     })
+    
     setBmcId(bmc.BMC_ID)
     setValidation({
       BMCCode: {
@@ -343,22 +339,11 @@ const BMCDetails = ({ onLogout }) => {
   const handleUpdateSubmit = async () => {
     if (isFormValid && selectedBMC) {
       try {
-        // In a real app, you would call your API here
-        // const response = await bmcRoutes.updateBMCApi(formData, bmcId)
-
-        // Simulating API call success
+         const response = await bmcRoutes.updateBMCApi(formData, bmcId)
+         if (response?.success){
         closeUpdateModal()
         setLoading(true)
-
-        // Simulate API delay
         setTimeout(() => {
-          // Update the BMC in the state
-          setBmcData(
-            bmcData.map((bmc) =>
-              bmc.BMC_ID === bmcId ? { ...bmc, BMC_CODE: formData.BMCCode, BMC_NAME: formData.BMCName } : bmc,
-            ),
-          )
-
           setLoading(false)
           toast.success("BMC updated successfully!", {
             position: "top-right",
@@ -371,6 +356,7 @@ const BMCDetails = ({ onLogout }) => {
             transition: Bounce,
           })
         }, 1000)
+      }
       } catch (error) {
         if (error.response?.status == 400) {
           toast.error("At least one of BMC Code or BMC Name is required.", {
@@ -491,29 +477,31 @@ const BMCDetails = ({ onLogout }) => {
   }
 
   // Fetch BMC data on component mount and when loading state changes
-  useEffect(() => {
-    async function getBMCData() {
-      try {
-        // In a real app, you would call your API here
-        // const response = await bmcRoutes.getBMCApi();
-        // setBmcData(response.data)
-        // Using mock data for demonstration
-      } catch (error) {
-        toast.error("Unable to load BMC details", {
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "dark",
-          transition: Bounce,
-        })
-      }
-    }
-    getBMCData()
-  }, [loading])
+  // useEffect(() => {
+  //   async function getBMCData() {
+  //     try {
+  //       // In a real app, you would call your API here
+  //       // const response = await bmcRoutes.getBMCApi();
+  //       // setBmcData(response.data)
+  //       // Using mock data for demonstration
+  //     } catch (error) {
+  //       toast.error("Unable to load BMC details", {
+  //         position: "top-right",
+  //         autoClose: 3000,
+  //         hideProgressBar: false,
+  //         closeOnClick: true,
+  //         pauseOnHover: true,
+  //         draggable: true,
+  //         progress: undefined,
+  //         theme: "dark",
+  //         transition: Bounce,
+  //       })
+  //     }
+  //   }
+  //   getBMCData()
+  // }, [loading])
+ 
+ 
 
   return (
     <div className="app-container">
@@ -679,7 +667,7 @@ const BMCDetails = ({ onLogout }) => {
                             <td>{bmc.BMC_ID}</td>
                             <td>{bmc.BMC_CODE}</td>
                             <td>{bmc.BMC_NAME}</td>
-                            <td>{new Date(bmc.INSERT_TIME).toLocaleString()}</td>
+                            <td>{bmc.INSERT_TIME}</td>
                             <td>
                               <div className="row-actions">
                                 <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">

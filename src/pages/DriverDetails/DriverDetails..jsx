@@ -788,7 +788,7 @@ const DriverDetails = ({ onLogout }) => {
                           <td className="address-cell">{driver.DRIVER_ADDRESS}</td>
                           <td >{driver.DRIVER_LICENSE_NUMBER}</td>
                           <td>{driver.DRIVER_ROLL_NO}</td>
-                          <td>{new Date(driver.INSERT_TIME).toLocaleString()}</td>
+                          <td>{driver.INSERT_TIME.toLocaleString()}</td>
                           <td>
                             <div className="row-actions">
                               <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">

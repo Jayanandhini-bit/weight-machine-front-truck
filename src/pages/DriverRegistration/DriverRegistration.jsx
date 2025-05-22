@@ -192,7 +192,7 @@ const DriverRegistration = ({ onLogout }) => {
     e.preventDefault()
     try{
     if (isFormValid) {
-        const response = await driverRoutes.posrDriverApi(formData)
+        const response = await driverRoutes.postDriverApi(formData)
           if(response?.success){
             toast.success("Driver detail's registered successfully!", {
               position: "top-right",

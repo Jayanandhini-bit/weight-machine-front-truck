@@ -1,0 +1,215 @@
+.bmc-daily-registration-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(67, 97, 238, 0.1);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.bmc-daily-registration-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0.05) 100%);
+  border-radius: 0 0 0 100%;
+  z-index: 0;
+}
+
+.bmc-daily-registration-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.bmc-daily-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #4361ee 0%, #3a56d4 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+}
+
+.bmc-daily-registration-icon {
+  font-size: 2.5rem !important;
+  color: white !important;
+}
+
+.bmc-daily-registration-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(45deg, #4361ee, #3a56d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bmc-daily-registration-header p {
+  color: #6b7280;
+  font-size: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.bmc-daily-registration-form {
+  position: relative;
+  z-index: 1;
+}
+
+.form-group {
+  margin-bottom: 1.75rem;
+}
+
+.bmc-daily-input {
+  transition: all 0.3s ease;
+}
+
+.bmc-daily-field .MuiOutlinedInput-root {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.bmc-daily-field .MuiOutlinedInput-root:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.bmc-daily-field .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #4361ee !important;
+  border-width: 2px;
+}
+
+.calculated-field .MuiOutlinedInput-root {
+  background-color: #f8f9ff;
+  border: 2px dashed rgba(67, 97, 238, 0.3);
+}
+
+.calculated-field .MuiInputBase-input {
+  color: #4361ee;
+  font-weight: 600;
+}
+
+.valid-icon {
+  color: #10b981;
+}
+
+.error-icon {
+  color: #ef4444;
+}
+
+.info-icon {
+  color: #4361ee;
+}
+
+.form-actions {
+  margin-top: 2.5rem;
+}
+
+.submit-button {
+  height: 56px;
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  background: linear-gradient(45deg, #4361ee, #3a56d4) !important;
+  box-shadow: 0 8px 15px rgba(67, 97, 238, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.submit-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(67, 97, 238, 0.3) !important;
+}
+
+.submit-button:disabled {
+  background: linear-gradient(45deg, #a5b4fc, #818cf8) !important;
+  box-shadow: none !important;
+}
+
+.bmc-daily-registration-footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(67, 97, 238, 0.1);
+  color: #6b7280;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive styles */
+@media (max-width: 991.98px) {
+  .bmc-daily-registration-card {
+    padding: 2rem;
+  }
+
+  .bmc-daily-icon-wrapper {
+    width: 70px;
+    height: 70px;
+  }
+
+  .bmc-daily-icon {
+    font-size: 2rem !important;
+  }
+
+  .bmc-daily-registration-header h2 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .bmc-daily-registration-card {
+    padding: 1.5rem;
+  }
+
+  .bmc-daily-registration-header {
+    margin-bottom: 2rem;
+  }
+
+  .bmc-daily-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+  }
+
+  .bmc-daily-icon {
+    font-size: 1.75rem !important;
+  }
+
+  .bmc-daily-registration-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .bmc-daily-registration-card {
+    padding: 1.25rem;
+    border-radius: 15px;
+  }
+
+  .bmc-daily-registration-header h2 {
+    font-size: 1.35rem;
+  }
+
+  .bmc-daily-registration-header p {
+    font-size: 0.9rem;
+  }
+
+  .submit-button {
+    height: 50px;
+    font-size: 1rem !important;
+  }
+}

@@ -19,6 +19,7 @@ import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted" // F
 import NfcIcon from "@mui/icons-material/Nfc" // For RFID menu item
 import LocationOnIcon from "@mui/icons-material/LocationOn" // For Driver Location Test
 import "./Sidebar.css"
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth"
 
 const Sidebar = ({ onLogout }) => {
   const location = useLocation()
@@ -40,11 +41,12 @@ const Sidebar = ({ onLogout }) => {
   // Set initial open state based on current location
   useEffect(() => {
     setOpenMenus({
-      registration: isInSection(["/truck-registration", "/driver-registration","/rfid-registration","/bmc-registration"]),
-      details: isInSection(["/truck-details", "/driver-details","/rfid-details","/bmc-details"]),
+      registration: isInSection(["/truck-registration", "/driver-registration","/rfid-registration","/bmc-registration","/registration/bmc-daily"]),
+      details: isInSection(["/truck-details", "/driver-details","/rfid-details","/bmc-details","/details/bmc-daily"]),
       test:isInSection(["/test-rfid","/test/driver-location"])
     })
   }, [location.pathname]) // Add location.pathname as a dependency
+
 
   useEffect(() => {
     const handleResize = () => {
@@ -246,6 +248,22 @@ const Sidebar = ({ onLogout }) => {
                           <span>BMC Registration</span>
                         </Link>
                       </li>
+                      
+                      
+                      <li className="mb-1">
+                           <Link
+                            to="/registration/bmc-daily"
+                            className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                             location.pathname === "/registration/bmc-daily" ? "active" : ""
+                            }`}
+                            onClick={closeSidebarOnMobile}
+                           >
+                        
+                  <CalendarMonthIcon fontSize="small" />
+                      <span>BMC Daily-Report</span>
+                </Link>
+
+                      </li>
                     </ul>
                   </motion.div>
                 )}
@@ -256,7 +274,7 @@ const Sidebar = ({ onLogout }) => {
             <li className="mb-2">
               <div
                 className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${
-                  isInSection(["/truck-details", "/driver-details", "/rfid-details", "/bmc-details"]) ? "active" : ""
+                  isInSection(["/truck-details", "/driver-details", "/rfid-details", "/bmc-details","/details/bmc-daily"]) ? "active" : ""
                 }`}
                 onClick={() => toggleDropdown("details")}
               >
@@ -321,6 +339,7 @@ const Sidebar = ({ onLogout }) => {
                           <span>RFID Details</span>
                         </Link>
                       </li>
+                      {/* BMC Details menu item */}
                         <li className="mb-1">
                         <Link
                           to="/bmc-details"
@@ -333,6 +352,19 @@ const Sidebar = ({ onLogout }) => {
                           <span>BMC Details</span>
                         </Link>
                       </li>
+                         {/* BMC Daily Details menu item */}
+                          <li className="mb-1">
+                            <Link
+                              to="/details/bmc-daily"
+                              className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                                location.pathname === "/details/bmc-daily" ? "active" : ""
+                              }`}
+                              onClick={closeSidebarOnMobile}
+                            >
+                              <CalendarMonthIcon fontSize="small" className="me-2" />
+                              <span>BMC Daily-Report</span>
+                     </Link> 
+                       </li> 
                     </ul>
                   </motion.div>
                 )}

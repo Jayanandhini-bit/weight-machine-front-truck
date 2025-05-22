@@ -5,7 +5,7 @@ const driverRoutes = {
 //Driver Api Get Route
 getDriverApi:async ()=>{
 try{ 
-    const response =await api.get("/get/driver/details")
+    const response = await api.get("/get/driver/details")
     return response.data;
 }
 catch(error){
@@ -15,7 +15,7 @@ catch(error){
 },
 
 //Driver Api Post Route
-posrDriverApi: async(payload)=>{
+postDriverApi: async(payload)=>{
     try{
         const response = await api.post("/add/driver/details",payload)
         return response.data;

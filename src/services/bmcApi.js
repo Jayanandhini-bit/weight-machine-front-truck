@@ -13,7 +13,7 @@ const bmcRoutes = {
 
   postBMCApi: async (payload) => {
     try {
-      const response = await api.post("/post/bmcData", payload)
+      const response = await api.post("/add/bmcDetails", payload)
       return response.data
     } catch (error) {
       console.log(error)
@@ -23,7 +23,7 @@ const bmcRoutes = {
 
   updateBMCApi: async (payload, id) => {
     try {
-      const response = await api.put(`/update/bmcData/${id}`, payload)
+      const response = await api.put(`/update/bmc/${id}`, payload)
       return response.data
     } catch (error) {
       console.log(error)
@@ -33,7 +33,7 @@ const bmcRoutes = {
 
   deleteBMCApi: async (id) => {
     try {
-      const response = await api.delete(`/delete/bmcData/${id}`)
+      const response = await api.delete(`/delete/bmc/${id}`)
       return response.data
     } catch (error) {
       console.log(error)

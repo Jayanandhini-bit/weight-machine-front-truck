@@ -22,6 +22,9 @@ import DriverLocationTest from "./pages/DriverLocationTest/DriverLocationTest"
 import ElectronInfo from "./components/ElectronInfo/ElectronInfo"
 import BMCRegistration from "./pages/BMCRegistration/BMCRegistration"
 import BMCDetails from "./pages/BMCDetails/BMCDetails"
+import BMCDailyRegistration from "./pages/BMCDailyRegistration/BMCDailyRegistration"
+import BMCDailyDetails from "./pages/BMCDailyDetails/BMCDailyDetails"
+
 
 function App() {
   // Simple auth state (would be replaced with Redux later)
@@ -108,6 +111,23 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
             />
+            <Route
+            path="/registration/bmc-daily"
+            element={
+              <ProtectedRoute>
+                <BMCDailyRegistration onLogout={logout} />
+              </ProtectedRoute>
+            }
+            />
+            <Route
+            path="/details/bmc-daily"
+            element={
+              <ProtectedRoute>
+                <BMCDailyDetails onLogout={logout} />
+              </ProtectedRoute>
+            }
+            />
+            
            <Route
             path="/truck-details"
             element={
