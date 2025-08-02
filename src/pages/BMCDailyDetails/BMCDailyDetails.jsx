@@ -264,7 +264,7 @@ const BMCDailyDetails = ({ onLogout }) => {
       //  setTimeout(() => {
                // In a real app, you would fetch fresh data here
       setLoading(false)
-      toast.success("Driver detail's deleted successfully!", {
+      toast.success("BMC daily details  deleted successfully!", {
       position: "top-right",
       autoClose: 3000,
       hideProgressBar: false,

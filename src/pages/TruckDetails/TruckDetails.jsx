@@ -503,7 +503,8 @@ const response =await truckRoutes.deleteTruckApi(id)
             setTruckData(response.data)
         }
     
-        catch (error){ toast.error("Unable to load vehicle detail's", {
+        catch (error){ 
+          toast.error("Unable to load vehicle detail's", {
           position: "top-right",
           autoClose: 3000,
           hideProgressBar: false,
@@ -513,7 +514,8 @@ const response =await truckRoutes.deleteTruckApi(id)
           progress: undefined,
           theme: "dark",
           transition: Bounce,
-        })}
+        })
+      }
 
     }
     GetTruckData()

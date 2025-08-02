@@ -8,6 +8,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import "./Auth.css"
 import api from "../api/axios"
 import AuthRoutes from "../services/auth";
+import logo from "/assets/Logo/logo.webp"
 
 const Login = ({ onLogin, isAuthenticated, dashboardNavigateHandler }) => {
   const navigate = useNavigate()
@@ -93,7 +94,7 @@ const Login = ({ onLogin, isAuthenticated, dashboardNavigateHandler }) => {
       <ToastContainer/>
       <div className="auth-card">
         <div className="auth-header text-center mb-4">
-          <img src="/placeholder.svg?height=60&width=60" alt="bvc" className="auth-logo mb-3" />
+          <img src={logo} alt="bvc" className="auth-logo mb-3" />
           <h3 className="mb-2">Welcome Back</h3>
           {/* <p className="text-muted mb-0">Sign in to continue to Spike Admin</p> */}
         </div>

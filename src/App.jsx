@@ -24,6 +24,7 @@ import BMCRegistration from "./pages/BMCRegistration/BMCRegistration"
 import BMCDetails from "./pages/BMCDetails/BMCDetails"
 import BMCDailyRegistration from "./pages/BMCDailyRegistration/BMCDailyRegistration"
 import BMCDailyDetails from "./pages/BMCDailyDetails/BMCDailyDetails"
+import BMCDetailReport from "./pages/BMCDailyReport/BMCDetailReport"
 
 
 function App() {
@@ -78,6 +79,26 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
           />
+
+
+          <Route path="/dashboard" element={
+  <ProtectedRoute>
+    <Dashboard onLogout={logout} setIsAuthenticated={setIsAuthenticated}/>
+  </ProtectedRoute>
+} />
+
+<Route
+  path="/dashboard/reports/bmc-detail"
+  element={
+    <ProtectedRoute>
+      <BMCDetailReport onLogout={logout} />
+    </ProtectedRoute>
+  }
+/>
+
+
+
+
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route
             path="/truck-registration"
@@ -119,6 +140,8 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
             />
+        
+
             <Route
             path="/details/bmc-daily"
             element={
@@ -160,6 +183,17 @@ const dashboardNavigateHandler =()=>{
               </ProtectedRoute>
             }
           />
+          
+            {/* <Route
+           path="reports/bmc-detail" 
+           
+            element={
+              <ProtectedRoute>
+                 <BMCDetailReport onLogout={logout} />
+              </ProtectedRoute>
+            }
+          />  */}
+
           <Route
             path="/test-rfid"
             element={

@@ -214,13 +214,15 @@ const BMCDailyRegistration = ({ onLogout }) => {
       // const response = await bmcDailyRoutes.postBMCDailyApi(formData)
       if (isFormValid){
         const response = await bmcdailyRoutes.postBmcDailyApi(formData)
+
       
-      if(response?.success){
-      toast.success("BMC Daily data registered successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-      });
-      }
+       if (response?.data?.success) {
+      toast.success("Milk collection data saved successfully!", {
+      position: "top-center",
+      autoClose: 3000,
+    })
+  }
+ 
     }
       // Reset form after successful submission
       setFormData({

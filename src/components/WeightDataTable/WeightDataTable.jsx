@@ -26,19 +26,19 @@ const WeightDataTable = () => {
        const response = await weightMachineRoutes.startSerialReaderApi();
       } catch (error) {
         const errorMessage = "Unable to start serial try again later."
-        if (!toast.isActive("serial-error")) {
-        toast.error(`${errorMessage}`, {
-          toastId: "serial-error",
-          position: "top-right",
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "dark",
-          transition: Bounce,
-        })}
+        // if (!toast.isActive("serial-error")) {
+        // toast.error(`${errorMessage}`, {
+        //   toastId: "serial-error",
+        //   position: "top-right",
+        //   autoClose: 5000,
+        //   hideProgressBar: false,
+        //   closeOnClick: false,
+        //   pauseOnHover: true,
+        //   draggable: true,
+        //   progress: undefined,
+        //   theme: "dark",
+        //   transition: Bounce,
+        // })}
       }
     }
 
@@ -167,7 +167,7 @@ const WeightDataTable = () => {
                 </tr>
               </thead>
               <tbody>
-                {currentItems.map((item) => (
+                {currentItems && currentItems?.map((item) => (
                   <tr key={item.ID}>
                     <td>{item.ID}</td>
                     <td>{item.CUSTOMER_ID}</td>

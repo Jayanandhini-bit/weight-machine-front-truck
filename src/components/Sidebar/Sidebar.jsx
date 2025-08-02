@@ -20,6 +20,12 @@ import NfcIcon from "@mui/icons-material/Nfc" // For RFID menu item
 import LocationOnIcon from "@mui/icons-material/LocationOn" // For Driver Location Test
 import "./Sidebar.css"
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth"
+import AssessmentIcon from "@mui/icons-material/Assessment" // This will be your ReportIcon
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore" // This can be used as ArrowDownIcon
+import logo from "/assets/Logo/logo.webp"
+
+
+
 
 const Sidebar = ({ onLogout }) => {
   const location = useLocation()
@@ -30,19 +36,24 @@ const Sidebar = ({ onLogout }) => {
   const [openMenus, setOpenMenus] = useState({
     registration: false,
     details: false,
-    test:false
+    test:false,
+    reports: false
   })
 
   // Check if the current location is within a specific section
   const isInSection = (paths) => {
     return paths.some((path) => location.pathname.includes(path))
   }
+  const isActiveParent = (path) => {
+  return location.pathname.startsWith(path);
+}
 
   // Set initial open state based on current location
   useEffect(() => {
     setOpenMenus({
       registration: isInSection(["/truck-registration", "/driver-registration","/rfid-registration","/bmc-registration","/registration/bmc-daily"]),
       details: isInSection(["/truck-details", "/driver-details","/rfid-details","/bmc-details","/details/bmc-daily"]),
+      reports: isInSection(["/reports/bmc-detail"]), 
       test:isInSection(["/test-rfid","/test/driver-location"])
     })
   }, [location.pathname]) // Add location.pathname as a dependency
@@ -137,15 +148,15 @@ const Sidebar = ({ onLogout }) => {
       <div className={`sidebar ${isOpen ? "open" : ""}`}>
         <div className="sidebar-header d-flex align-items-center justify-content-between">
           <div className="logo-container d-flex align-items-center">
-            <img src="/placeholder.svg?height=40&width=40" alt="Logo" className="logo" />
-            <h3 className="mb-0 ms-2">BVC Admin</h3>
+            <img src={logo} alt="Logo" className="logo" />
+            <h3 className="mb-0 text-center">TRUCK WEIGH SYSTEMS INDIA PVT. LTD.</h3>
           </div>
         </div>
 
         <div className="sidebar-user d-flex align-items-center p-3 mb-4">
           <Avatar src="/placeholder.svg?height=50&width=50" alt="User" className="user-avatar me-3" />
           <div className="user-info">
-            <h6 className="mb-0">BVC</h6>
+            <h6 className="mb-0 text-center">ACUTUZ</h6>
             <p className="mb-0 text-muted small">Administrator</p>
           </div>
         </div>
@@ -370,6 +381,109 @@ const Sidebar = ({ onLogout }) => {
                 )}
               </AnimatePresence>
             </li>
+             {/* Reports Dropdown */}
+             
+         
+     {/* <div className="sidebar-dropdown">
+      <div
+         className={`sidebar-menu-item ${isActiveParent("/reports") ? "active" : ""}`}
+        onClick={() => toggleDropdown("reports")}
+      >
+       <AssessmentIcon />
+        {isOpen && openMenus.reports && (
+          <>
+            <span>Reports</span>
+            <motion.div
+              animate={{ rotate: dropdownStates.reports ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
+              className="ms-auto"
+            >
+             <ExpandMoreIcon />
+            </motion.div>
+          </>
+        )}
+      </div>
+
+      <AnimatePresence mode="wait">
+        {isSidebarOpen && dropdownStates.reports && (
+          <motion.div
+            key="reports-dropdown"
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            variants={dropdownVariants}
+            className="sidebar-submenu"
+            style={{ position: "relative", zIndex: 10 }}
+          >
+            <Link
+              to="/reports/bmc-detail"
+              className={`sidebar-submenu-item ${isActive("/reports/bmc-detail") ? "active" : ""}`}
+            >
+              <BMCIcon fontSize="small" />
+              <span>BMC Detail Report</span>
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
+        </div> */}
+
+  <h6 className="menu-category text-uppercase fw-bold text-muted small mb-3 mt-4 ps-3">REPORTS</h6>
+          <ul className="menu-items list-unstyled">
+            <li className="mb-2">
+              <div
+                className={`dropdown-parent d-flex align-items-center justify-content-between py-2 px-3 rounded ${openMenus.reports ? "active" : ""}`}
+                onClick={() => toggleDropdown("reports")}
+              >
+                <div className="d-flex align-items-center">
+                  <AssessmentIcon className="me-2" />
+                  <span>Reports</span>
+                </div>
+                <motion.div
+                  animate={openMenus.reports ? "open" : "closed"}
+                  variants={arrowVariants}
+                  transition={{ duration: 0.2 }}
+                >
+                  <KeyboardArrowDownIcon />
+                </motion.div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                {openMenus.reports && (
+                  <motion.div
+                    key="reports-dropdown"
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    variants={dropdownVariants}
+                    className="dropdown-menus"
+                  >
+                    <ul className="submenu list-unstyled ps-4 mt-1">
+                      <li className="mb-1">
+                        <Link
+                          to="/dashboard/reports/bmc-detail"
+                          className={`submenu-item d-flex align-items-center py-2 px-3 rounded text-decoration-none ${
+                            location.pathname === "/dashboard/reports/bmc-detail" ? "active" : ""
+                          }`}
+                          onClick={closeSidebarOnMobile}
+                        >
+                          <BusinessCenterIcon className="me-2" />
+                          <span>BMC Detail Report</span>
+                        </Link>
+                      </li>
+                      {/* You can add more report links here later */}
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+          </ul>
+
+
+
+
+
+
+
 
               {/* Test Parent Menu */}
               <li className="mb-2">

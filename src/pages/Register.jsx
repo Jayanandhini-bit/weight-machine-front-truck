@@ -7,6 +7,7 @@ import { toast,Bounce, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import "./Auth.css"
 import AuthRoutes from "../services/auth";
+import logo from "/assets/Logo/logo.webp"
 
 const Register = ({isAuthenticated}) => {
   const navigate = useNavigate()
@@ -90,7 +91,7 @@ const Register = ({isAuthenticated}) => {
       <ToastContainer/>
       <div className="auth-card">
         <div className="auth-header text-center mb-4">
-          <img src="/placeholder.svg?height=60&width=60" alt="bvc" className="auth-logo mb-3" />
+          <img src={logo} alt="bvc" className="auth-logo mb-3" />
           <h3 className="mb-2">Create Account</h3>
           {/* <p className="text-muted mb-0">Sign up to get started with Spike Admin</p> */}
         </div>
